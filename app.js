@@ -50,6 +50,31 @@ function saveState() {
 
 let state = loadState();
 
+/* ---------- Mobile Off-Canvas-Navigation ---------- */
+
+const sidebarEl = document.querySelector(".sidebar");
+const navToggleEl = document.getElementById("navToggle");
+const navBackdropEl = document.getElementById("navBackdrop");
+
+function openNav() {
+  sidebarEl.classList.add("open");
+  navBackdropEl.classList.add("show");
+  navToggleEl.classList.add("open");
+  navToggleEl.setAttribute("aria-expanded", "true");
+  navToggleEl.textContent = "✕";
+}
+function closeNav() {
+  sidebarEl.classList.remove("open");
+  navBackdropEl.classList.remove("show");
+  navToggleEl.classList.remove("open");
+  navToggleEl.setAttribute("aria-expanded", "false");
+  navToggleEl.textContent = "☰";
+}
+navToggleEl.addEventListener("click", () => {
+  sidebarEl.classList.contains("open") ? closeNav() : openNav();
+});
+navBackdropEl.addEventListener("click", closeNav);
+
 /* ---------- Helpers ---------- */
 
 function dayState(n) { return state.days[n]; }
@@ -121,6 +146,7 @@ function renderSidebar() {
       const firstOpenDay = daysInWeek.find(d => dayState(d.day).status !== "locked") || daysInWeek[0];
       goToDay(firstOpenDay.day);
       if (state.mode === "tutor") switchTutorTab("prep", firstOpenDay.day);
+      closeNav();
     });
     nav.appendChild(btn);
   });
@@ -150,7 +176,7 @@ function setMode(mode) {
 }
 
 document.querySelectorAll(".mode-btn").forEach(b => {
-  b.addEventListener("click", () => setMode(b.dataset.modeBtn));
+  b.addEventListener("click", () => { setMode(b.dataset.modeBtn); closeNav(); });
 });
 
 /* ============================================================

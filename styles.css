@@ -95,11 +95,6 @@ button { font-family: inherit; cursor: pointer; }
   min-height: 100vh;
 }
 
-@media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; }
-}
-
 /* ===================== SIDEBAR ===================== */
 
 .sidebar {
@@ -664,3 +659,61 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===================== MOBILE NAV (ausklappbare Schublade) ===================== */
+/* Bewusst am Dateiende: garantiert höhere Vorrangigkeit gegenüber allen
+   Regeln oben, unabhängig von Quellreihenfolge-Zufällen. */
+
+.nav-toggle, .nav-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+
+  .main { padding-top: 74px; }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    width: min(84vw, 320px);
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(.2,.8,.2,1);
+    z-index: 60;
+    box-shadow: 24px 0 60px rgba(0,0,0,0.55);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .nav-toggle {
+    display: flex;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 61;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 19px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .nav-toggle.open { color: var(--accent); border-color: var(--accent); }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 14, 0.6);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 55;
+  }
+  .nav-backdrop.show { opacity: 1; pointer-events: auto; }
+}

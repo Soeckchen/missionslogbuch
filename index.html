@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missionslogbuch — PC-Lernplan</title>
+<meta name="description" content="Interaktives Missionslogbuch für den 35-Tage PC-Anfänger-Lernplan">
+<meta name="theme-color" content="#10131A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="trainee">
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <div class="brand-text">
+          <strong>Missionslogbuch</strong>
+          <span>PC-Lernplan · 35 Tage</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Ansicht wechseln">
+        <button class="mode-btn active" data-mode-btn="trainee" role="tab" aria-selected="true">
+          <span class="mode-btn-icon">🎮</span> Trainee
+        </button>
+        <button class="mode-btn" data-mode-btn="tutor" role="tab" aria-selected="false">
+          <span class="mode-btn-icon">🧭</span> Tutor / Eltern
+        </button>
+      </div>
+
+      <nav class="week-nav" id="weekNav"><!-- injected --></nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-label">
+            <span>Gesamtfortschritt</span>
+            <span id="overallPct">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="overallFill"></div></div>
+        </div>
+        <button class="ghost-btn" id="resetBtn" title="Gesamten Fortschritt zurücksetzen">↺ Zurücksetzen</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- ============ TRAINEE VIEW ============ -->
+      <section id="traineeView" class="view">
+
+        <header class="topbar">
+          <div class="topbar-title">
+            <span class="eyebrow" id="traineeWeekEyebrow">Woche 1 · PC Rookie</span>
+            <h1 id="traineeDayTitle">Tag 1 — Erster Kontakt</h1>
+          </div>
+          <div class="daypicker">
+            <button class="icon-btn" id="prevDayBtn" aria-label="Vorheriger Tag">‹</button>
+            <span id="dayIndicator">Tag 1 / 35</span>
+            <button class="icon-btn" id="nextDayBtn" aria-label="Nächster Tag">›</button>
+          </div>
+        </header>
+
+        <div class="badge-strip" id="badgeStrip"><!-- injected mission patches --></div>
+
+        <div class="session-grid">
+
+          <article class="phase-card" data-phase="warmup">
+            <div class="phase-head">
+              <span class="phase-icon">🔥</span>
+              <div>
+                <span class="phase-label">Warm-up</span>
+                <span class="phase-time">3–5 Min.</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="check-warmup">
+                <span></span>
+              </label>
+            </div>
+            <p class="phase-body" id="text-warmup"></p>
+          </article>
+
+          <article class="phase-card" data-phase="lernimpuls">
+            <div class="phase-head">
+              <span class="phase-icon">💡</span>
+              <div>
+                <span class="phase-label">Lernimpuls</span>
+                <span class="phase-time">5 Min.</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="check-lernimpuls">
+                <span></span>
+              </label>
+            </div>
+            <p class="phase-body" id="text-lernimpuls"></p>
+          </article>
+
+          <article class="phase-card phase-card--wide" data-phase="mission">
+            <div class="phase-head">
+              <span class="phase-icon">🛰️</span>
+              <div>
+                <span class="phase-label">Mission</span>
+                <span class="phase-time">15 Min.</span>
+              </div>
+              <span class="mission-count" id="missionCount">0/0</span>
+            </div>
+            <ol class="mission-list" id="missionList"><!-- injected --></ol>
+          </article>
+
+          <article class="phase-card" data-phase="tastatur">
+            <div class="phase-head">
+              <span class="phase-icon">⌨️</span>
+              <div>
+                <span class="phase-label" id="tastaturTitle">Tastaturanteil</span>
+                <span class="phase-time" id="tastaturTime"></span>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="check-tastatur">
+                <span></span>
+              </label>
+            </div>
+            <p class="phase-body" id="text-tastatur"></p>
+          </article>
+
+          <article class="phase-card" data-phase="abschluss">
+            <div class="phase-head">
+              <span class="phase-icon">🏁</span>
+              <div>
+                <span class="phase-label">Abschluss</span>
+                <span class="phase-time">5 Min.</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="check-abschluss">
+                <span></span>
+              </label>
+            </div>
+            <p class="phase-body" id="text-abschluss"></p>
+          </article>
+
+        </div>
+
+        <footer class="session-footer">
+          <div class="session-footer-status" id="sessionStatus">0 von 5 Phasen abgeschlossen</div>
+          <button class="primary-btn" id="finishDayBtn" disabled>Tag abschließen → zur Bewertung</button>
+        </footer>
+
+      </section>
+
+      <!-- ============ TUTOR VIEW ============ -->
+      <section id="tutorView" class="view" hidden>
+
+        <header class="topbar">
+          <div class="topbar-title">
+            <span class="eyebrow">Tutor- / Eltern-Ansicht</span>
+            <h1>Missionskontrolle</h1>
+          </div>
+          <div class="tutor-tabs" role="tablist">
+            <button class="tutor-tab active" data-tutor-tab="board">Missionsboard</button>
+            <button class="tutor-tab" data-tutor-tab="prep">Session-Vorbereitung</button>
+            <button class="tutor-tab" data-tutor-tab="badges">Badge-Vergabe</button>
+          </div>
+        </header>
+
+        <!-- Board -->
+        <div class="tutor-panel" id="panel-board">
+          <div class="stat-row">
+            <div class="stat-card"><span class="stat-num" id="statDone">0</span><span class="stat-label">Tage abgeschlossen</span></div>
+            <div class="stat-card"><span class="stat-num" id="statReview">0</span><span class="stat-label">Warten auf Bewertung</span></div>
+            <div class="stat-card"><span class="stat-num" id="statBadges">0/8</span><span class="stat-label">Badges vergeben</span></div>
+            <div class="stat-card"><span class="stat-num" id="statLevel">1</span><span class="stat-label">Aktuelles Level</span></div>
+          </div>
+          <div class="mission-board" id="missionBoard"><!-- injected 5x7 grid --></div>
+          <div class="board-legend">
+            <span><i class="dot dot--locked"></i> Gesperrt</span>
+            <span><i class="dot dot--open"></i> Bereit</span>
+            <span><i class="dot dot--review"></i> Wartet auf Bewertung</span>
+            <span><i class="dot dot--done"></i> Abgeschlossen</span>
+          </div>
+        </div>
+
+        <!-- Prep -->
+        <div class="tutor-panel" id="panel-prep" hidden>
+          <div class="prep-layout">
+            <div class="prep-list" id="prepList"><!-- injected day list --></div>
+            <div class="prep-detail" id="prepDetail"><!-- injected --></div>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="tutor-panel" id="panel-badges" hidden>
+          <div class="review-queue" id="reviewQueue"><!-- injected --></div>
+          <h2 class="section-heading">Badge-Vault</h2>
+          <div class="badge-vault" id="badgeVault"><!-- injected --></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
